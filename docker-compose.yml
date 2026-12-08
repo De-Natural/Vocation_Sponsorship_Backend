@@ -1,0 +1,32 @@
+# Local PostgreSQL and Redis. The names and ports are unique to this
+# project so it can run alongside other local projects on one computer.
+name: vocation-sponsorship
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: vocation
+      POSTGRES_PASSWORD: vocation
+      POSTGRES_DB: vocation_sponsorship
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocation -d vocation_sponsorship"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:6390:6379"
+    volumes:
+      - redisdata:/data
+
+volumes:
+  pgdata:
+  redisdata:

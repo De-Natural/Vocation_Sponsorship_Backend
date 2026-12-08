@@ -1,5 +1,17 @@
 node_modules
-# Keep environment variables out of version control
-.env
+dist
+coverage
+*.tsbuildinfo
+*.log
 
+# Secrets: only .env.example belongs in git
+.env
+.env.*
+!.env.example
+
+# Created by `prisma generate`
 /generated/prisma
+/src/generated/prisma
+
+# Uploaded files when no cloud storage is connected
+/storage
